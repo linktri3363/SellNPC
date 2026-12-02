@@ -33,7 +33,7 @@
         </items>
     </global>
     <Linktri>
-                                                                                        <items>
+                                                                                                                                                <items>
             <1>Acheron Shield</1>
             <2>Beehive Chip</2>
             <3>Bird Egg</3>
@@ -73,6 +73,13 @@
             <37>??? Earring: THF</37>
             <38>??? Earring: WHM</38>
             <39>??? Earring: MNK</39>
+            <40>??? Earring: BLM</40>
+            <41>??? Earring: PLD</41>
+            <42>??? Earring: BST</42>
+            <43>??? Earring: SCH</43>
+            <44>??? Earring: SMN</44>
+            <45>??? Earring: RUN</45>
+            <46>??? Earring: GEO</46>
         </items>
     </Linktri>
 </settings>

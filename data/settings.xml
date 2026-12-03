@@ -33,7 +33,7 @@
         </items>
     </global>
     <Linktri>
-                                                                                                                                                <items>
+                                                                                                                                                                                <items>
             <1>Acheron Shield</1>
             <2>Beehive Chip</2>
             <3>Bird Egg</3>
@@ -80,6 +80,10 @@
             <44>??? Earring: SMN</44>
             <45>??? Earring: RUN</45>
             <46>??? Earring: GEO</46>
+            <47>??? Earring: DRG</47>
+            <48>??? Earring: NIN</48>
+            <49>??? Ear.: WAR +1</49>
+            <50>??? Ear.: SAM +1</50>
         </items>
     </Linktri>
 </settings>

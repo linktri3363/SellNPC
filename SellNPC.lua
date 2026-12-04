@@ -1,6 +1,6 @@
 _addon.name = 'SellNPC'
 _addon.command = 'SellNPC'
-_addon.version = '2.1.2'
+_addon.version = '2.1.3'
 _addon.author = 'Ivaar, modified by Linktri'
 
 require 'tables'
@@ -68,6 +68,11 @@ local settings
 ---------------------------------------------------------------------------
 local name_index
 
+-- Some resource entries have no flags table, so never index flags directly
+local function no_npc_sale(v)
+    return v.flags ~= nil and v.flags['No NPC Sale'] == true
+end
+
 local function build_name_index()
     name_index = {}
     for id, v in pairs(res_items) do
@@ -77,8 +82,8 @@ local function build_name_index()
                 local existing = name_index[key]
                 -- On duplicate names prefer an NPC-sellable entry, then the lower ID
                 if not existing
-                    or (existing.flags['No NPC Sale'] and not v.flags['No NPC Sale'])
-                    or (existing.flags['No NPC Sale'] == v.flags['No NPC Sale'] and id < existing.id) then
+                    or (no_npc_sale(existing) and not no_npc_sale(v))
+                    or (no_npc_sale(existing) == no_npc_sale(v) and id < existing.id) then
                     name_index[key] = v
                 end
             end
@@ -194,7 +199,7 @@ local function build_auto_sell_list()
     for _, item_name in ipairs(settings.items) do
         local v = get_item_res(item_name)
         if v then
-            if not v.flags['No NPC Sale'] then
+            if not no_npc_sale(v) then
                 auto_sell_items[v.id] = v.en
             else
                 print('SellNPC: %s cannot be sold to NPCs, skipping.':format(v.en))
@@ -231,7 +236,7 @@ local function add_item(item_name)
         end
     end
 
-    if item_res.flags['No NPC Sale'] then
+    if no_npc_sale(item_res) then
         print('SellNPC Error: %s cannot be sold to NPCs.':format(item_res.en))
         return
     end
@@ -445,7 +450,7 @@ function check_item(name)
         print('SellNPC Error: %s not a valid item name.':format(name))
         return
     end
-    if item.flags['No NPC Sale'] then
+    if no_npc_sale(item) then
         print('SellNPC Error: Cannot sell %s to npc vendors':format(item.en))
         return
     end

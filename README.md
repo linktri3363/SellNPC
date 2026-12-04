@@ -1,5 +1,5 @@
 SellNPC
-Version: 2.1.2
+Version: 2.1.3
 Author: Ivaar, modified by Linktri
 Command: //sellnpc
 A Windower addon for Final Fantasy XI that automates selling items to NPC vendors. Supports both manual single-item selling and a persistent auto-sell mode that continuously monitors your inventory and sells configured items as they appear.

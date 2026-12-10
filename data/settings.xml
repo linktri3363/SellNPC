@@ -33,7 +33,7 @@
         </items>
     </global>
     <Linktri>
-                                                                                                                                                                                                                <items>
+                                                                                                                                                                                                                        <items>
             <1>Acheron Shield</1>
             <2>Beehive Chip</2>
             <3>Bird Egg</3>
@@ -88,6 +88,7 @@
             <52>??? Earring: WAR</52>
             <53>??? Earring: RNG</53>
             <54>??? Earring: PUP</54>
+            <55>??? Ear.: THF +1</55>
         </items>
     </Linktri>
 </settings>

@@ -1,87 +1,70 @@
-SellNPC
-Version: 2.1.3
-Author: Ivaar, modified by Linktri
-Command: //sellnpc
-A Windower addon for Final Fantasy XI that automates selling items to NPC vendors. Supports both manual single-item selling and a persistent auto-sell mode that continuously monitors your inventory and sells configured items as they appear.
+> [!CAUTION]
+> # 🛑 DO NOT CONTACT ME IN GAME ABOUT THIRD-PARTY CONTENT OR ADD-ONS 🛑
+> **This means no tells, no party chat, no linkshell chat. Do not bring it up in game at all.**
 
-Features
+# SellNPC
 
-Auto-sell mode — Monitors inventory and automatically sells listed items whenever an NPC shop is open
-Persistent item list — Your sell list is saved to a config file and persists across sessions
-Pre-loaded default list — Ships with a default list of common Gr. Velkk Coffer drops
-Item validation — Warns you about invalid item names and skips items flagged as non-NPC-sellable
-Shop state detection — Detects when an NPC shop opens, pauses when the shop menu closes, and resumes automatically the next time you open a shop
-Manual sell mode — Sell a specific item by name without touching the auto-sell list
+A Windower 4 addon for Final Fantasy XI that sells items to NPC vendors for you. Sell one item by name, or turn on auto-sell and it sells everything on your list whenever a shop is open.
 
+**Version:** 2.1.3 · **Author:** Ivaar, modified by Linktri
 
-Installation
+## Features
 
-Copy the SellNPC folder into your Windower addons directory:
+- **Auto-sell:** watches your inventory and sells the items on your list while an NPC shop is open
+- **Saved list:** your list is kept between sessions
+- **Ready to use:** comes with a list of common Gr. Velkk Coffer drops
+- **Name checking:** warns you about names that don't exist and items NPCs won't buy
+- **Shop detection:** pauses when you close the shop and picks up again at the next one
+- **Manual selling:** sell one item without touching your list
 
-   Windower/addons/SellNPC/
+## Installation
 
-Load the addon in-game:
+1. Put the `SellNPC` folder in `Windower/addons/`.
+2. In game: `//lua load sellnpc`
+3. To load it every time, add `lua load sellnpc` to `Windower/scripts/init.txt`.
 
-   //lua load SellNPC
-Or add it to your addons.txt to load automatically on startup.
+## Commands
 
-Usage
-All commands use the //sellnpc prefix.
-Auto-Sell Mode
-CommandAliasesDescription//sellnpc autostartStart auto-selling items in your list (starts now if a shop is open, otherwise as soon as you open one)//sellnpc stopoffStop all selling (auto-sell and any queued manual sales)//sellnpc status—Show current auto-sell status and shop state
-How it works:
+| Command | What it does |
+|---|---|
+| `//sellnpc <item name>` | Sell that item. If no shop is open, it sells when you open one |
+| `//sellnpc auto` (or `start`) | Turn auto-sell on. Starts now if a shop is open, otherwise when you open one |
+| `//sellnpc stop` (or `off`) | Stop all selling |
+| `//sellnpc status` | Show whether auto-sell is on and whether a shop is open |
+| `//sellnpc list` | Show your auto-sell list |
+| `//sellnpc add <item name>` | Add an item to the list |
+| `//sellnpc remove <item name>` | Remove an item from the list |
+| `//sellnpc clear` | Empty the list |
+| `//sellnpc reset` | Go back to the default list |
+| `//sellnpc help` | Show the commands |
 
-Open an NPC shop window.
-Run //sellnpc auto.
-The addon sells any matching items currently in your inventory, then watches for new ones.
-When you close the shop or zone, auto-sell pauses automatically.
-Open any NPC shop again and auto-sell resumes on its own (until you run //sellnpc stop).
+Item names aren't case-sensitive, and auto-translate works.
 
-Managing the Item List
-CommandDescription//sellnpc listDisplay all items currently in your auto-sell list//sellnpc add <item name>Add an item to the auto-sell list//sellnpc remove <item name>Remove an item from the auto-sell list//sellnpc clearRemove all items from the list//sellnpc resetRestore the default item list
-Examples:
-//sellnpc add Hare Meat
-//sellnpc remove Bird Egg
-//sellnpc add Rabbit Hide
-
-Item names are case-insensitive. The addon validates names against the game's item resources and will notify you if a name is invalid or if the item cannot be sold to NPCs.
-
-Manual Selling
-You can sell a specific item by name without using auto-sell mode:
-//sellnpc <item name>
-Example:
+```
 //sellnpc Hare Meat
-If no shop is open, the item is queued and sells as soon as you open one.
-Help
-//sellnpc help
+//sellnpc add Rabbit Hide
+//sellnpc remove Bird Egg
+```
 
-Default Item List
-The addon ships pre-configured with common Gr. Velkk Coffer drops:
-Acheron ShieldBeehive ChipBird EggChapuli WingChapuli HornColibri BeakColibri FeathersCrab ShellCraklaw PincerFlytrap LeafGiant StingerHare MeatHigh-Quality Crab ShellHoneyLand Crab MeatMatamata ShellPrize PowderRaaz HideRaaz TuskRabbit HideRaptor SkinSnap. SecretionSnap. TendrilTulfaire FeatherVelkk MaskVelkk NecklaceVoay Sword -1Voay Staff -1
-Use //sellnpc reset at any time to restore this list.
+## How auto-sell works
 
-Configuration
-Your item list is saved automatically to:
-Windower/addons/SellNPC/data/settings.xml
-Changes made via //sellnpc add / //sellnpc remove / //sellnpc clear / //sellnpc reset are written to this file immediately. You can edit it manually if needed — the addon loads the config on startup.
+1. Open an NPC shop.
+2. Run `//sellnpc auto`.
+3. It sells everything in your inventory that's on your list, then watches for more.
+4. It pauses when you close the shop or zone, and resumes at the next shop until you run `//sellnpc stop`.
 
-Notes
+## Default list
 
-The addon cannot open a shop on its own; selling only happens while an NPC shop is open.
-Items flagged with the No NPC Sale property (e.g. rare/ex gear) are automatically skipped with a warning.
-The addon resets shop state on zone change or logout. With auto-sell enabled, it resumes the next time you open a shop.
-If an NPC keeps refusing an item (5 attempts with no change), that item is skipped until you next open a shop.
-Item names support auto-translation input (e.g. pressing the auto-translate button in-game for item names works as expected).
+Acheron Shield, Beehive Chip, Bird Egg, Chapuli Wing, Chapuli Horn, Colibri Beak, Colibri Feathers, Crab Shell, Craklaw Pincer, Flytrap Leaf, Giant Stinger, Hare Meat, High-Quality Crab Shell, Honey, Matamata Shell, Land Crab Meat, Prize Powder, Raaz Hide, Raaz Tusk, Rabbit Hide, Raptor Skin, Snap. Secretion, Snap. Tendril, Tulfaire Feather, Velkk Mask, Velkk Necklace, Voay Sword -1, Voay Staff -1
 
+`//sellnpc reset` brings this list back at any time.
 
-Requirements
+## Settings
 
-Windower 4
-Final Fantasy XI
+Your list is saved for each character in `data/settings.xml` as soon as you change it.
 
-Windower Libraries Used
+## Good to know
 
-tables
-strings
-config
-resources
+- SellNPC can't open a shop for you.
+- Items NPCs won't buy are skipped with a warning.
+- If an NPC refuses an item 5 times in a row, it's skipped until you open a shop again.
